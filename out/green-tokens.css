@@ -1,0 +1,16 @@
+:root {
+  --green-50: #ecf9f0;
+  --green-100: #ddede1;
+  --green-200: #badbc3;
+  --green-300: #8ec39e;
+  --green-400: #5fac7a;
+  --green-500: #0f9d58;
+  --green-600: #0a7741;
+  --green-700: #055d32;
+  --green-800: #034423;
+  --green-900: #002d14;
+  --green-primary: var(--green-600);
+  --green-text-accent: var(--green-600);
+  --green-surface-tint: var(--green-50);
+  --green-border: var(--green-200);
+}

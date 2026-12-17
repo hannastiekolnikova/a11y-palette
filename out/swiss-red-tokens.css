@@ -1,0 +1,16 @@
+:root {
+  --swiss-red-50: #fff2f0;
+  --swiss-red-100: #fee0db;
+  --swiss-red-200: #fbc1b7;
+  --swiss-red-300: #f4988a;
+  --swiss-red-400: #ea6c5d;
+  --swiss-red-500: #e2231a;
+  --swiss-red-600: #bb0906;
+  --swiss-red-700: #940403;
+  --swiss-red-800: #6e0202;
+  --swiss-red-900: #4b0101;
+  --swiss-red-primary: var(--swiss-red-500);
+  --swiss-red-text-accent: var(--swiss-red-500);
+  --swiss-red-surface-tint: var(--swiss-red-50);
+  --swiss-red-border: var(--swiss-red-200);
+}

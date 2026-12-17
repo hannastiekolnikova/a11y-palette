@@ -1,0 +1,16 @@
+:root {
+  --blue-50: #f0f5ff;
+  --blue-100: #dde8fe;
+  --blue-200: #bad2fe;
+  --blue-300: #8fb4fb;
+  --blue-400: #6595f6;
+  --blue-500: #2563eb;
+  --blue-600: #1754db;
+  --blue-700: #043cb8;
+  --blue-800: #022b8a;
+  --blue-900: #011b5f;
+  --blue-primary: var(--blue-500);
+  --blue-text-accent: var(--blue-500);
+  --blue-surface-tint: var(--blue-50);
+  --blue-border: var(--blue-200);
+}

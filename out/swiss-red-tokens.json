@@ -1,0 +1,62 @@
+{
+  "swiss-red": {
+    "50": {
+      "$type": "color",
+      "$value": "#fff2f0"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#fee0db"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "#fbc1b7"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "#f4988a"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "#ea6c5d"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "#e2231a"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "#bb0906"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "#940403"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "#6e0202"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "#4b0101"
+    },
+    "role": {
+      "primary": {
+        "$type": "color",
+        "$value": "{swiss-red.500}"
+      },
+      "text-accent": {
+        "$type": "color",
+        "$value": "{swiss-red.500}"
+      },
+      "surface-tint": {
+        "$type": "color",
+        "$value": "{swiss-red.50}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{swiss-red.200}"
+      }
+    }
+  }
+}

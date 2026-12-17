@@ -1,0 +1,16 @@
+:root {
+  --violet-50: #f3f4ff;
+  --violet-100: #e4e6fe;
+  --violet-200: #c9ccfe;
+  --violet-300: #a9aaff;
+  --violet-400: #8b87fb;
+  --violet-500: #6b4eff;
+  --violet-600: #5b35e8;
+  --violet-700: #4819c3;
+  --violet-800: #341093;
+  --violet-900: #210865;
+  --violet-primary: var(--violet-500);
+  --violet-text-accent: var(--violet-500);
+  --violet-surface-tint: var(--violet-50);
+  --violet-border: var(--violet-200);
+}

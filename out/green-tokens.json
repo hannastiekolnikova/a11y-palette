@@ -1,0 +1,62 @@
+{
+  "green": {
+    "50": {
+      "$type": "color",
+      "$value": "#ecf9f0"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#ddede1"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "#badbc3"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "#8ec39e"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "#5fac7a"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "#0f9d58"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "#0a7741"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "#055d32"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "#034423"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "#002d14"
+    },
+    "role": {
+      "primary": {
+        "$type": "color",
+        "$value": "{green.600}"
+      },
+      "text-accent": {
+        "$type": "color",
+        "$value": "{green.600}"
+      },
+      "surface-tint": {
+        "$type": "color",
+        "$value": "{green.50}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{green.200}"
+      }
+    }
+  }
+}
