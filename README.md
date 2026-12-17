@@ -25,7 +25,7 @@ python palette.py "#e2231a" --name swiss-red
 4. Picks safe roles: primary button, accent text on white, tinted background and border
 
 ## An interesting result
-For Google-style green `#0f9d58`, white text only reaches 3.6:1, so the brand colour itself can't be a button with white text. The tool moves the primary role one step darker to `600` (5.6:1). See `out/green-poster.png`.
+For Google-style green `#0f9d58`, white text only reaches 3.5:1, so the brand colour itself can't be a button with white text. The tool moves the primary role one step darker to `600` (5.6:1). See `out/green-poster.png`.
 
 ## Related
 - [contrast-check](https://github.com/hannastiekolnikova/contrast-check): checks any colour pair

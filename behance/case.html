@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>a11y-palette case study</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#888;font:24px/1.45 Inter,sans-serif;color:#141414}
+.p{width:1400px;height:1100px;background:#f6f3ec;position:relative;overflow:hidden;padding:96px;margin:0 auto 40px}
+.dark{background:#141414;color:#f6f3ec}
+h1{font:800 120px/.92 "Inter Tight";letter-spacing:-.035em}
+h2{font:800 64px/1 "Inter Tight";letter-spacing:-.025em;margin-bottom:26px}
+.k{font:700 22px Inter;color:#c41b13;margin-bottom:18px}
+.dark .k{color:#ff6b61}
+.lead{font-size:28px;max-width:900px}
+.hand{font:600 40px/1.05 Caveat,cursive;color:#e2231a}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;justify-content:space-between;font:500 18px Inter;color:#8a8a84}
+.dark .foot{color:#a8a49b}
+.strip{display:flex;gap:8px;margin-top:60px}
+.strip i{flex:1;height:380px;border-radius:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.steps div{background:#fff;border-radius:18px;padding:28px;min-height:380px}
+.steps b{display:block;font:800 56px "Inter Tight";color:#e2231a;margin-bottom:14px}
+.steps h3{font:700 26px/1.2 Inter;margin-bottom:12px}
+.steps p{font-size:20px;color:#4a4a46}
+.img{position:absolute;left:178px;top:160px;width:1044px;border-radius:18px;box-shadow:0 0 0 1px #d9d4c9}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.cmp>div{background:#fff;border-radius:22px;padding:44px;min-height:520px;display:flex;flex-direction:column;gap:22px}
+.btn{border-radius:40px;padding:26px;text-align:center;font:700 32px Inter}
+.tag{display:inline-block;align-self:flex-start;border-radius:30px;padding:6px 16px;font:700 22px Inter}
+.big{font:800 96px/1 "Inter Tight"}
+.code{background:#1e1e1c;color:#e9e4d8;border-radius:18px;padding:24px 34px;font:500 20px/1.6 "JetBrains Mono",monospace;white-space:pre}
+.out{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:40px}
+.out h3{font:700 26px Inter;margin:0 0 8px}
+.out p{font-size:20px;color:#4a4a46;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<section class="p dark" id="p0">
+ <div class="hand">a small Python tool by Hanna Stiekolnikova</div>
+ <h1 style="margin-top:24px">a11y-palette</h1>
+ <p class="lead" style="margin-top:30px;color:#cfcac0">One brand colour in. A full, accessible colour palette out, where every shade tells you which text is safe on it.</p>
+ <div class="strip">
+  <i style="background:#fff2f0"></i><i style="background:#fee0db"></i><i style="background:#fbc1b7"></i><i style="background:#f4988a"></i><i style="background:#ea6c5d"></i><i style="background:#e2231a;outline:4px solid #f6f3ec;outline-offset:4px"></i><i style="background:#bb0906"></i><i style="background:#940403"></i><i style="background:#6e0202"></i><i style="background:#4b0101"></i>
+ </div>
+ <p style="margin-top:22px;color:#a8a49b;font-size:22px">Generated from #e2231a · every step checked against WCAG 2.2</p>
+ <div class="foot"><span>Python · OKLab · WCAG 2.2 · design tokens</span><span>github.com/hannastiekolnikova/a11y-palette</span></div>
+</section>
+
+<section class="p" id="p1">
+ <div class="k">The problem</div>
+ <h2>Brand colours are picked for looks,<br>not for reading.</h2>
+ <p class="lead">A designer gets one brand colour, then guesses lighter and darker shades and checks text contrast pair by pair. It is slow, and failing pairs slip into products.</p>
+ <div class="cmp">
+  <div>
+   <span class="tag" style="background:#fde3e1">Looks fine</span>
+   <div class="btn" style="background:#0f9d58;color:#fff">Continue</div>
+   <p>White text on a popular green, <b>#0f9d58</b>.</p>
+   <div class="big">3.5:1</div>
+   <p style="color:#c41b13;font-weight:700">Fails WCAG AA. It needs 4.5:1.</p>
+  </div>
+  <div>
+   <span class="tag" style="background:#d8f0dd">After a11y-palette</span>
+   <div class="btn" style="background:#0a7741;color:#fff">Continue</div>
+   <p>Same brand, one step darker: <b>green-600 #0a7741</b>.</p>
+   <div class="big">5.6:1</div>
+   <p style="color:#0a7741;font-weight:700">Passes AA. The tool picks it on its own.</p>
+  </div>
+ </div>
+ <div class="foot"><span>a11y-palette</span><span>01 / 07</span></div>
+</section>
+
+<section class="p" id="p2">
+ <div class="k">How it works</div>
+ <h2>Four steps, no guessing</h2>
+ <p class="lead">Pure Python, no extra packages. It runs in under a second.</p>
+ <div class="steps">
+  <div><b>1</b><h3>Read the colour like an eye</h3><p>Converts the brand colour to OKLab, a colour space where equal steps look equally different to people.</p></div>
+  <div><b>2</b><h3>Build 10 shades</h3><p>From 50 to 900: lightness changes evenly, colour softens at the extremes, and every shade stays inside what a screen can show.</p></div>
+  <div><b>3</b><h3>Test every shade</h3><p>Checks white and dark text on each shade with the official WCAG 2.2 formula and labels it AA or AAA.</p></div>
+  <div><b>4</b><h3>Pick safe roles</h3><p>Chooses the primary button, accent text, tinted background and border so that every real pair passes.</p></div>
+ </div>
+ <div class="foot"><span>a11y-palette</span><span>02 / 07</span></div>
+</section>
+
+<section class="p" id="p3">
+ <div class="k">Result · Swiss red #e2231a</div>
+ <img class="img" src="../out/swiss-red-poster.png" alt="">
+ <div class="foot"><span>a11y-palette</span><span>03 / 07</span></div>
+</section>
+
+<section class="p" id="p4">
+ <div class="k">Result · Blue #2563eb</div>
+ <img class="img" src="../out/blue-poster.png" alt="">
+ <div class="foot"><span>a11y-palette</span><span>04 / 07</span></div>
+</section>
+
+<section class="p" id="p5">
+ <div class="k">Result · Green #0f9d58</div>
+ <img class="img" src="../out/green-poster.png" alt="">
+ <div class="hand" style="position:absolute;right:96px;top:92px;text-align:right;font-size:34px">primary moved to 600: the brand green can't hold white text</div>
+ <div class="foot"><span>a11y-palette</span><span>05 / 07</span></div>
+</section>
+
+<section class="p" id="p6">
+ <div class="k">What you get</div>
+ <h2>Ready for Figma and for code</h2>
+ <div class="out">
+  <div><h3>Poster (SVG)</h3><p>Drag it into Figma: it stays editable. Great for a style guide page.</p></div>
+  <div><h3>Design tokens (JSON)</h3><p>W3C format, works with Tokens Studio for Figma. Roles point to shades.</p></div>
+  <div><h3>CSS variables</h3><p>Paste into any project. Developers and designers use the same names.</p></div>
+ </div>
+ <div class="code" style="margin-top:18px">$ python palette.py "#e2231a" --name swiss-red
+
+:root {
+  --swiss-red-500: #e2231a;
+  --swiss-red-600: #bb0906;
+  --swiss-red-primary: var(--swiss-red-500);   /* white text 4.7:1 */
+  --swiss-red-surface-tint: var(--swiss-red-50);
+}</div>
+ <div class="code" style="margin-top:18px">"swiss-red": {
+  "500":  { "$type": "color", "$value": "#e2231a" },
+  "role": { "primary": { "$type": "color", "$value": "{swiss-red.500}" } }
+}</div>
+ <div class="foot"><span>a11y-palette</span><span>06 / 07</span></div>
+</section>
+
+<section class="p dark" id="p7" style="display:grid;align-content:center">
+ <div class="k">What I learned</div>
+ <h2 style="font-size:72px">A colour that looks right<br>can still lock people out.</h2>
+ <p class="lead" style="color:#cfcac0;margin-top:20px">Building the tool taught me colour science (OKLab, gamut) and made me check every palette I design. It is part of a small accessibility toolkit I build alongside my design work: contrast-check, a11y-palette and Trust Kit.</p>
+ <p style="margin-top:40px;font-size:26px">Hanna Stiekolnikova · UX/UI &amp; AI product designer · Zurich</p>
+ <p style="margin-top:8px;font-size:24px;color:#ff6b61;font-weight:600">hannastiekolnikova.github.io · anastekolnikova@gmail.com</p>
+ <div class="foot"><span>a11y-palette</span><span>07 / 07</span></div>
+</section>
+
+<script>{const id=location.hash.slice(1);if(id){document.body.style.background="none";for(const s of document.querySelectorAll(".p")){if(s.id!==id)s.remove();else s.style.margin="0"}}}</script>
+</body>
+</html>
